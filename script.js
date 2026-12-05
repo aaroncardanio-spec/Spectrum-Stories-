@@ -1,8 +1,8 @@
-
 /* =========================================
    SPEC-TRUM STORIES
    REFINED VISUAL NOVEL ENGINE
    WITH STORY PROGRESS TRACKER
+   AND SEPARATE MENU/STORY MUSIC
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const menuVideo = document.getElementById("menu-video");
     const menuMusic = document.getElementById("menu-music");
+    const storyMusic = document.getElementById("story-music");
 
     const beginButton = document.getElementById("begin-button");
     const continueButton = document.getElementById("continue-button");
@@ -203,11 +204,21 @@ document.addEventListener("DOMContentLoaded", () => {
     let TYPE_SPEED = TEXT_SPEEDS[textSpeed];
 
 
+    /* =====================================
+       05. MUSIC VOLUME
+    ===================================== */
+
     function updateMusicVolume() {
 
-        if (!menuMusic) return;
+        const volume = musicVolume / 100;
 
-        menuMusic.volume = musicVolume / 100;
+        if (menuMusic) {
+            menuMusic.volume = volume;
+        }
+
+        if (storyMusic) {
+            storyMusic.volume = volume;
+        }
     }
 
 
@@ -228,7 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       05. MENU MUSIC
+       06. MAIN MENU MUSIC
     ===================================== */
 
     let musicStarted = false;
@@ -240,6 +251,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (
             !menuMusic ||
+            menuScreen.hidden ||
             musicStarted ||
             musicStopped ||
             musicPlayPending
@@ -283,6 +295,61 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
+    /* =====================================
+       07. STORY BACKGROUND MUSIC
+    ===================================== */
+
+    if (storyMusic) {
+
+        storyMusic.loop = true;
+
+        storyMusic.volume = musicVolume / 100;
+
+        storyMusic.addEventListener("error", () => {
+
+            console.warn(
+                "Unable to load story background music. Check the storymusic.mp3 file path."
+            );
+
+        });
+    }
+
+
+    function startStoryMusic() {
+
+        if (!storyMusic) return;
+
+        // Stop menu music first.
+        stopMenuMusic();
+
+        // Start the story track from the beginning.
+        storyMusic.pause();
+        storyMusic.currentTime = 0;
+
+        storyMusic.play().catch(error => {
+
+            console.warn(
+                "Story music playback failed:",
+                error
+            );
+
+        });
+    }
+
+
+    function stopStoryMusic() {
+
+        if (!storyMusic) return;
+
+        storyMusic.pause();
+        storyMusic.currentTime = 0;
+    }
+
+
+    /* =====================================
+       08. MENU MUSIC INITIALIZATION
+    ===================================== */
+
     if (menuMusic) {
 
         updateMusicVolume();
@@ -310,7 +377,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       06. VIDEO BACKGROUND
+       09. VIDEO BACKGROUND
     ===================================== */
 
     let videoEnabled = getSetting(
@@ -351,7 +418,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       07. REDUCED MOTION
+       10. REDUCED MOTION
     ===================================== */
 
     let reducedMotion = getSetting(
@@ -374,7 +441,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       08. DIALOG SYSTEM
+       11. DIALOG SYSTEM
     ===================================== */
 
     let activeDialog = null;
@@ -465,7 +532,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       09. STORY DATA
+       12. STORY DATA
        ORIGINAL STORY AND BRANCHING
     ===================================== */
 
@@ -985,7 +1052,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       10. STORY STATE
+       13. STORY STATE
     ===================================== */
 
     let currentScene = "EXP_01";
@@ -1004,7 +1071,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       11. TYPEWRITER SYSTEM
+       14. TYPEWRITER SYSTEM
     ===================================== */
 
     function stopTyping() {
@@ -1076,7 +1143,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       12. SAVE SYSTEM
+       15. SAVE SYSTEM
     ===================================== */
 
     function saveGame() {
@@ -1212,7 +1279,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       12.1 STORY PROGRESS TRACKER
+       16. STORY PROGRESS TRACKER
     ===================================== */
 
     const ENDING_IDS = [
@@ -1368,7 +1435,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       12.2 PROGRESS TRACKER DISPLAY
+       17. PROGRESS TRACKER DISPLAY
     ===================================== */
 
     function openProgressTracker() {
@@ -1538,7 +1605,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       13. PARTICLE GENERATOR
+       18. PARTICLE GENERATOR
     ===================================== */
 
     function createParticles() {
@@ -1578,7 +1645,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       14. SCENE VISUAL DISPLAY
+       19. SCENE VISUAL DISPLAY
     ===================================== */
 
     let visualLoadID = 0;
@@ -1641,7 +1708,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       15. DIALOGUE DISPLAY
+       20. DIALOGUE DISPLAY
     ===================================== */
 
     function updateDialogue() {
@@ -1679,7 +1746,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       16. SCENE DISPLAY
+       21. SCENE DISPLAY
     ===================================== */
 
     function displayScene(sceneID) {
@@ -1745,7 +1812,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       17. CHOICE DISPLAY
+       22. CHOICE DISPLAY
     ===================================== */
 
     function displayChoices(choices) {
@@ -1810,7 +1877,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       18. NEXT DIALOGUE
+       23. NEXT DIALOGUE
     ===================================== */
 
     function nextDialogue() {
@@ -1885,7 +1952,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       19. START STORY
+       24. START STORY
     ===================================== */
 
     function startStory() {
@@ -1893,7 +1960,10 @@ document.addEventListener("DOMContentLoaded", () => {
         closeDialog();
 
         stopTyping();
-        stopMenuMusic();
+
+        // Switch from menu music to story music.
+        // This is called directly from the Begin Journey click.
+        startStoryMusic();
 
         if (menuVideo) {
             menuVideo.pause();
@@ -1919,7 +1989,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       20. CONTINUE STORY
+       25. CONTINUE STORY
     ===================================== */
 
     function continueStory() {
@@ -1953,7 +2023,9 @@ document.addEventListener("DOMContentLoaded", () => {
         closeDialog();
 
         stopTyping();
-        stopMenuMusic();
+
+        // Start story music when continuing a saved game.
+        startStoryMusic();
 
         if (menuVideo) {
             menuVideo.pause();
@@ -2004,7 +2076,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       21. FINISH STORY
+       26. FINISH STORY
     ===================================== */
 
     function finishStory() {
@@ -2047,13 +2119,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       22. RETURN TO MENU
+       27. RETURN TO MENU
     ===================================== */
 
     function returnToMenu() {
 
         stopTyping();
         closeDialog();
+
+        // Stop and reset story music.
+        stopStoryMusic();
 
         storyScreen.hidden = true;
         menuScreen.hidden = false;
@@ -2064,6 +2139,7 @@ document.addEventListener("DOMContentLoaded", () => {
         choicesContainer.hidden = true;
         choicesContainer.innerHTML = "";
 
+        // Allow menu music to play again.
         musicStopped = false;
         musicStarted = false;
         musicPlayPending = false;
@@ -2075,7 +2151,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       23. STORY MENU BUTTON
+       28. STORY MENU BUTTON
     ===================================== */
 
     if (storyMenuButton) {
@@ -2131,14 +2207,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       24. NEXT BUTTON
+       29. NEXT BUTTON
     ===================================== */
 
     nextButton.addEventListener("click", nextDialogue);
 
 
     /* =====================================
-       25. MAIN MENU BUTTONS
+       30. MAIN MENU BUTTONS
     ===================================== */
 
     if (beginButton) {
@@ -2198,7 +2274,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       25.1 STORY PROGRESS MENU BUTTON
+       31. STORY PROGRESS MENU BUTTON
     ===================================== */
 
     let progressButton = null;
@@ -2228,7 +2304,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       26. SETTINGS MENU
+       32. SETTINGS MENU
     ===================================== */
 
     if (settingsButton) {
@@ -2508,7 +2584,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       27. CREDITS MENU
+       33. CREDITS MENU
     ===================================== */
 
     if (creditsButton) {
@@ -2646,7 +2722,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       28. KEYBOARD CONTROLS
+       34. KEYBOARD CONTROLS
     ===================================== */
 
     document.addEventListener("keydown", event => {
@@ -2682,7 +2758,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       29. VIDEO ERROR HANDLING
+       35. VIDEO ERROR HANDLING
     ===================================== */
 
     if (menuVideo) {
@@ -2700,7 +2776,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       30. INITIALIZATION
+       36. INITIALIZATION
     ===================================== */
 
     updateVideo();
@@ -2710,7 +2786,7 @@ document.addEventListener("DOMContentLoaded", () => {
     createParticles();
 
     console.log(
-        "SPEC-TRUM STORIES visual novel with Story Progress Tracker initialized successfully."
+        "SPEC-TRUM STORIES visual novel with separate menu and story music initialized successfully."
     );
 
 });

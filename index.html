@@ -1,12 +1,7 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <!-- =====================================
-         DOCUMENT SETTINGS
-    ====================================== -->
-
     <meta charset="UTF-8">
 
     <meta
@@ -14,69 +9,33 @@
         content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     >
 
-    <meta
-        name="theme-color"
-        content="#171322"
-    >
+    <meta name="theme-color" content="#171322">
 
     <meta
         name="description"
         content="SPEC-TRUM STORIES: A Thousand Ways to Be. An interactive visual novel about identity, courage, privacy, and self-expression."
     >
 
-    <meta
-        name="author"
-        content="Group 5 — TWINKLER BELLS"
-    >
-
-    <meta
-        name="color-scheme"
-        content="dark"
-    >
-
-    <meta
-        name="application-name"
-        content="SPEC-TRUM STORIES"
-    >
+    <meta name="author" content="Group 5 — TWINKLER BELLS">
+    <meta name="color-scheme" content="dark">
+    <meta name="application-name" content="SPEC-TRUM STORIES">
 
     <title>SPEC-TRUM STORIES: A Thousand Ways to Be</title>
 
+    <link rel="stylesheet" href="./style.css">
 
-    <!-- =====================================
-         STYLESHEET
-    ====================================== -->
-
-    <link
-        rel="stylesheet"
-        href="./style.css"
-    >
-
-
-    <!-- =====================================
-         JAVASCRIPT
-    ====================================== -->
-
-    <script
-        src="./script.js"
-        defer
-    ></script>
-
+    <script src="./script.js" defer></script>
 </head>
-
 
 <body>
 
-    <!-- =====================================
-         MAIN MENU
-    ====================================== -->
+    <!-- MAIN MENU -->
 
     <main
         id="main-menu"
         class="main-menu"
         aria-label="Main menu"
     >
-
-        <!-- BACKGROUND VIDEO -->
 
         <video
             id="menu-video"
@@ -89,48 +48,42 @@
             aria-hidden="true"
             tabindex="-1"
         >
-
             <source
                 src="./assets/backgrounds/main-menu.mp4"
                 type="video/mp4"
             >
 
             Your browser does not support background video.
-
         </video>
 
+        <!-- MAIN MENU MUSIC -->
 
-        <!-- BACKGROUND MUSIC -->
-
-        <audio
-            id="menu-music"
-            loop
-            preload="auto"
-        >
-
+        <audio id="menu-music" loop preload="auto">
             <source
                 src="./assets/music/mainmenu.mp3"
                 type="audio/mpeg"
             >
 
             Your browser does not support audio playback.
-
         </audio>
 
+        <!-- STORY BACKGROUND MUSIC -->
 
-        <!-- MENU OVERLAY -->
+        <audio id="story-music" loop preload="auto">
+            <source
+                src="./assets/music/storymusic.mp3"
+                type="audio/mpeg"
+            >
+
+            Your browser does not support audio playback.
+        </audio>
 
         <div
             class="menu-overlay"
             aria-hidden="true"
         ></div>
 
-
-        <!-- MENU CONTENT -->
-
         <div class="menu-content">
-
-            <!-- GAME TITLE -->
 
             <header class="title-container">
 
@@ -154,9 +107,6 @@
 
             </header>
 
-
-            <!-- MAIN MENU NAVIGATION -->
-
             <nav
                 class="menu-buttons"
                 aria-label="Main menu navigation"
@@ -170,7 +120,6 @@
                     Begin Story
                 </button>
 
-
                 <button
                     type="button"
                     class="menu-button"
@@ -179,7 +128,6 @@
                     Continue
                 </button>
 
-
                 <button
                     type="button"
                     class="menu-button"
@@ -187,7 +135,6 @@
                 >
                     Settings
                 </button>
-
 
                 <button
                     type="button"
@@ -199,9 +146,6 @@
 
             </nav>
 
-
-            <!-- MENU FOOTER -->
-
             <footer class="menu-footer">
                 WE ARE STORIES STILL BEING WRITTEN
             </footer>
@@ -211,10 +155,7 @@
     </main>
 
 
-
-    <!-- =====================================
-         STORY SCREEN
-    ====================================== -->
+    <!-- STORY SCREEN -->
 
     <main
         id="story-screen"
@@ -223,15 +164,10 @@
         hidden
     >
 
-        <!-- ANIMATED BACKGROUND -->
-
         <div
             class="story-background"
             aria-hidden="true"
         ></div>
-
-
-        <!-- FLOATING PARTICLES -->
 
         <div
             class="particle-layer"
@@ -239,15 +175,9 @@
             aria-hidden="true"
         ></div>
 
-
-
-        <!-- =================================
-             STORY HEADER
-        ================================== -->
+        <!-- STORY HEADER -->
 
         <header class="story-header">
-
-            <!-- MENU BUTTON -->
 
             <button
                 type="button"
@@ -258,18 +188,12 @@
                 MENU
             </button>
 
-
-            <!-- PROJECT NAME -->
-
             <div
                 class="story-brand"
                 aria-label="SPEC-TRUM STORIES"
             >
                 SPEC-TRUM STORIES
             </div>
-
-
-            <!-- SCENE COUNTER -->
 
             <div
                 class="scene-counter"
@@ -282,18 +206,12 @@
 
         </header>
 
-
-
-        <!-- =================================
-             MAIN STORY CONTENT
-        ================================== -->
+        <!-- MAIN STORY CONTENT -->
 
         <section
             class="story-content"
             aria-label="Current story scene"
         >
-
-            <!-- SCENE TITLE -->
 
             <header class="scene-title-container">
 
@@ -304,14 +222,12 @@
                     OPENING
                 </p>
 
-
                 <h1
                     class="scene-heading"
                     id="scene-heading"
                 >
                     EXPOSITION
                 </h1>
-
 
                 <div
                     class="story-divider"
@@ -320,11 +236,7 @@
 
             </header>
 
-
-
-            <!-- =================================
-                 SCENE ILLUSTRATION
-            ================================== -->
+            <!-- SCENE ILLUSTRATION -->
 
             <figure class="scene-visual">
 
@@ -338,22 +250,14 @@
 
             </figure>
 
-
-
-            <!-- =================================
-                 DIALOGUE SECTION
-            ================================== -->
+            <!-- DIALOGUE SECTION -->
 
             <section
                 class="dialogue-container"
                 aria-label="Story dialogue"
             >
 
-                <!-- DIALOGUE BOX -->
-
                 <div class="dialogue-box">
-
-                    <!-- CHARACTER NAME -->
 
                     <p
                         class="character-name"
@@ -362,18 +266,12 @@
                         NARRATOR
                     </p>
 
-
-                    <!-- DIALOGUE TEXT -->
-
                     <p
                         class="dialogue-text text-size-medium"
                         id="dialogue-text"
                         aria-live="polite"
                         aria-atomic="true"
                     ></p>
-
-
-                    <!-- NEXT BUTTON -->
 
                     <button
                         type="button"
@@ -387,11 +285,7 @@
 
                 </div>
 
-
-
-                <!-- =================================
-                     STORY CHOICES
-                ================================== -->
+                <!-- STORY CHOICES -->
 
                 <div
                     class="choices-container"
@@ -405,12 +299,6 @@
 
         </section>
 
-
-
-        <!-- =====================================
-             STORY FOOTER
-        ====================================== -->
-
         <footer class="story-footer">
             A THOUSAND WAYS TO BE
         </footer>
@@ -418,5 +306,4 @@
     </main>
 
 </body>
-
 </html>
