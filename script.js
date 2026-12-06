@@ -591,7 +591,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 },
                 {
                     speaker: "NARRATOR",
-                    text: "However, one user leaves a comment asking why Ari hides their identity and whether they are ashamed of who they are."
+                    text: "However, one user leaves a comment asking why Ari hides her identity and whether they are ashamed of who they are."
                 },
                 {
                     speaker: "ARI",
