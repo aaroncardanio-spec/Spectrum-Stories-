@@ -694,7 +694,7 @@ document.addEventListener("DOMContentLoaded", () => {
             dialogue: [
                 {
                     speaker: "NARRATOR",
-                    text: "Ari creates a Spectrum account using their real name and begins sharing artwork openly."
+                    text: "Ari creates a Spectrum account using her real name and begins sharing artwork openly."
                 },
                 {
                     speaker: "NARRATOR",
